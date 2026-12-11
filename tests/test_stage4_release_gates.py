@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -204,7 +205,8 @@ def g4_03_fuzz_guards_recursion_nan_and_write_perf() -> dict:
         avg_ms = ((time.perf_counter() - t0) / 500.0) * 1000.0
         eng.close()
         db_mb = sum(p.stat().st_size for p in (Path(tmp) / "claude").iterdir()) / 1e6
-        assert avg_ms < 10.0, f"record_episode too slow: {avg_ms:.2f} ms"
+        perf_budget_ms = float(os.environ.get("HAGUKI_PERF_BUDGET_MS", "10.0"))
+        assert avg_ms < perf_budget_ms, f"record_episode too slow: {avg_ms:.2f} ms (budget {perf_budget_ms:g} ms)"
         assert db_mb < 3.0, f"500-row DB too large: {db_mb:.2f} MB"
 
     return {"passed": True, "avg_record_ms_at_500": round(avg_ms, 2), "db_mb_at_500": round(db_mb, 2)}
