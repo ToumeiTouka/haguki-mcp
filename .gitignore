@@ -1,0 +1,36 @@
+# Bytecode & Python packaging
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments & test caches
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# HAGUKI isolated cognitive memory databases & runtime markers (NEVER commit user memory)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+haguki-memory/
+in_use_*.txt
+
+# Local CLI / IDE / OS workspace files
+.mcp.json
+.claude/
+.gemini/
+.codex/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
