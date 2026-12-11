@@ -1,0 +1,38 @@
+name: HAGUKI Gates
+
+on:
+  push:
+    branches: ["main", "master"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Check SQLite 3.34+ availability
+        run: python -c "import sqlite3; print('SQLite:', sqlite3.sqlite_version); assert sqlite3.sqlite_version_info >= (3, 34, 0)"
+
+      - name: Run 4-stage gated verification suite (21 suites)
+        run: python -B tests/run_all_gates.py
+
+      - name: Verify pip install entrypoints and clean package namespace
+        run: |
+          pip install --no-deps .
+          haguki-hook --profile claude --memory-dir ./_ci_uninit_mem --max-chars 1200 < .gitignore
