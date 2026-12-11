@@ -30,9 +30,12 @@ jobs:
         run: python -c "import sqlite3; print('SQLite:', sqlite3.sqlite_version); assert sqlite3.sqlite_version_info >= (3, 34, 0)"
 
       - name: Run 4-stage gated verification suite (21 suites)
+        env:
+          HAGUKI_PERF_BUDGET_MS: "50"
         run: python -B tests/run_all_gates.py
 
       - name: Verify pip install entrypoints and clean package namespace
+        shell: bash
         run: |
           pip install --no-deps .
           haguki-hook --profile claude --memory-dir ./_ci_uninit_mem --max-chars 1200 < .gitignore
