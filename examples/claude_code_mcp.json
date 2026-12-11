@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "haguki-mcp": {
+      "command": "python3",
+      "args": [
+        "-B",
+        "/REPLACE_WITH_ABSOLUTE_PATH/haguki-mcp/haguki_server.py",
+        "--profile",
+        "claude",
+        "--memory-dir",
+        "/REPLACE_WITH_ABSOLUTE_PATH/haguki-memory"
+      ],
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}

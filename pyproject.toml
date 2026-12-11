@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "haguki-mcp"
+version = "1.0.0"
+description = "Closed-loop external cognitive memory MCP server (Concept Board with 14 LLM Domains, Semantic Graph, Episodic Timeline, FO Spotlight, Body-Floor Budget Enforcement, Lossless Cross-Window Delta Sync, and Open Curiosities) with isolated per-profile SQLite 3.34+ FTS5 storage."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Toumei Touka (逃迷透過)"}]
+dependencies = []
+
+[project.scripts]
+haguki-mcp = "haguki_server:main"
+haguki-admin = "haguki_admin:main"
+haguki-hook = "haguki_core.hook_cli:main"
+
+[tool.setuptools]
+packages = ["haguki_core"]
+py-modules = ["haguki_server", "haguki_admin"]

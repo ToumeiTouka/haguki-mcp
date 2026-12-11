@@ -1,0 +1,15 @@
+# ~/.codex/config.toml (Windows では command = "python" に変更してください)
+# 現行の Codex CLI では hooks は既定で有効です（~/.codex/hooks.json と併用）。
+
+[mcp_servers.haguki-mcp]
+command = "python3"
+args = [
+  "-B",
+  "/REPLACE_WITH_ABSOLUTE_PATH/haguki-mcp/haguki_server.py",
+  "--profile", "codex",
+  "--memory-dir", "/REPLACE_WITH_ABSOLUTE_PATH/haguki-memory"
+]
+
+[mcp_servers.haguki-mcp.env]
+PYTHONUTF8 = "1"
+PYTHONDONTWRITEBYTECODE = "1"

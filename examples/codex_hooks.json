@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"/REPLACE_WITH_ABSOLUTE_PATH/haguki-mcp/hooks/haguki_hook.py\" --profile codex --memory-dir \"/REPLACE_WITH_ABSOLUTE_PATH/haguki-memory\""
+          }
+        ]
+      }
+    ]
+  }
+}
